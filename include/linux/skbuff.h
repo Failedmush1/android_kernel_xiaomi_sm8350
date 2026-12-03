@@ -4414,9 +4414,6 @@ static inline void skb_set_nfct(struct sk_buff *skb, unsigned long nfct)
 
 #ifdef CONFIG_SKB_EXTENSIONS
 enum skb_ext_id {
-#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
-	SKB_EXT_BRIDGE_NF,
-#endif
 #ifdef CONFIG_XFRM
 	SKB_EXT_SEC_PATH,
 #endif
@@ -4428,6 +4425,11 @@ enum skb_ext_id {
 #endif
 	SKB_EXT_NUM, /* must be last */
 };
+
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+/* Keep the native extension indices and header layout stable. */
+#define SKB_EXT_BRIDGE_NF ((enum skb_ext_id)7)
+#endif
 
 /**
  *	struct skb_ext - sk_buff extensions
@@ -4499,6 +4501,10 @@ static inline void *skb_ext_find(const struct sk_buff *skb, enum skb_ext_id id)
 	if (skb_ext_exist(skb, id)) {
 		struct skb_ext *ext = skb->extensions;
 
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+		if (id == SKB_EXT_BRIDGE_NF)
+			return ext->data;
+#endif
 		return (void *)ext + (ext->offset[id] << 3);
 	}
 

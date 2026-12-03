@@ -4577,6 +4577,9 @@ static __always_inline unsigned int skb_ext_total_length(void)
 static void skb_extensions_init(void)
 {
 	BUILD_BUG_ON(SKB_EXT_NUM >= 8);
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+	BUILD_BUG_ON(SKB_EXT_BRIDGE_NF < SKB_EXT_NUM);
+#endif
 	BUILD_BUG_ON(skb_ext_total_length() > 255);
 
 	skbuff_ext_cache = kmem_cache_create("skbuff_ext_cache",
@@ -6539,8 +6542,22 @@ void skb_condense(struct sk_buff *skb)
 }
 
 #ifdef CONFIG_SKB_EXTENSIONS
+static unsigned int skb_ext_first_native_chunk(void)
+{
+	unsigned int chunks = SKB_EXT_CHUNKSIZEOF(struct skb_ext);
+
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+	chunks += skb_ext_type_len[SKB_EXT_BRIDGE_NF];
+#endif
+	return chunks;
+}
+
 static void *skb_ext_get_ptr(struct skb_ext *ext, enum skb_ext_id id)
 {
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+	if (id == SKB_EXT_BRIDGE_NF)
+		return ext->data;
+#endif
 	return (void *)ext + (ext->offset[id] * SKB_EXT_ALIGN_VALUE);
 }
 
@@ -6606,12 +6623,17 @@ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
 void *__skb_ext_set(struct sk_buff *skb, enum skb_ext_id id,
 		    struct skb_ext *ext)
 {
-	unsigned int newlen, newoff = SKB_EXT_CHUNKSIZEOF(*ext);
+	unsigned int newoff = skb_ext_first_native_chunk();
 
 	skb_ext_put(skb);
-	newlen = newoff + skb_ext_type_len[id];
-	ext->chunks = newlen;
-	ext->offset[id] = newoff;
+	ext->chunks = newoff;
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+	if (id != SKB_EXT_BRIDGE_NF)
+#endif
+	{
+		ext->chunks += skb_ext_type_len[id];
+		ext->offset[id] = newoff;
+	}
 	skb->extensions = ext;
 	skb->active_extensions = 1 << id;
 	return skb_ext_get_ptr(ext, id);
@@ -6634,7 +6656,7 @@ void *__skb_ext_set(struct sk_buff *skb, enum skb_ext_id id,
 void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
 {
 	struct skb_ext *new, *old = NULL;
-	unsigned int newlen, newoff;
+	unsigned int newoff;
 
 	if (skb->active_extensions) {
 		old = skb->extensions;
@@ -6643,21 +6665,30 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
 		if (!new)
 			return NULL;
 
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+		if (id == SKB_EXT_BRIDGE_NF)
+			goto set_active;
+#endif
 		if (__skb_ext_exist(new, id))
 			goto set_active;
 
 		newoff = new->chunks;
 	} else {
-		newoff = SKB_EXT_CHUNKSIZEOF(*new);
+		newoff = skb_ext_first_native_chunk();
 
 		new = __skb_ext_alloc(GFP_ATOMIC);
 		if (!new)
 			return NULL;
 	}
 
-	newlen = newoff + skb_ext_type_len[id];
-	new->chunks = newlen;
-	new->offset[id] = newoff;
+	new->chunks = newoff;
+#if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+	if (id != SKB_EXT_BRIDGE_NF)
+#endif
+	{
+		new->chunks += skb_ext_type_len[id];
+		new->offset[id] = newoff;
+	}
 set_active:
 	skb->slow_gro = 1;
 	skb->extensions = new;

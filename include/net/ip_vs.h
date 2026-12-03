@@ -40,10 +40,7 @@
 #define IP_VS_DEST_CF_AVAILABLE	0x0001		/* server is available */
 
 /* Generic access of ipvs struct */
-static inline struct netns_ipvs *net_ipvs(struct net* net)
-{
-	return net->ipvs;
-}
+struct netns_ipvs *net_ipvs(struct net *net);
 
 /* Connections' size value needed by ip_vs_ctl.c */
 extern int ip_vs_conn_tab_size;

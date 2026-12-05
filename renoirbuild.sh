@@ -33,6 +33,7 @@ fi
 export PATH="${CLANG_BIN}:${PATH}"
 export ARCH=arm64
 export SUBARCH=arm64
+export TARGET_PRODUCT=renoir
 export CC=clang
 export CLANG_TRIPLE=aarch64-linux-gnu-
 export CROSS_COMPILE=aarch64-linux-gnu-
@@ -48,6 +49,7 @@ BUILD_FLAGS=(
     CROSS_COMPILE=aarch64-linux-gnu-
     CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
     O="${OUT_DIR}"
+    TARGET_PRODUCT=renoir
 )
 
 THREAD=$(nproc --all)

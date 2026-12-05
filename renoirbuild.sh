@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # renoirbuild.sh - Standalone Kernel Build Script for Xiaomi Mi 11 Lite 5G (renoir)
-# Cherrish Kernel 5.4.302 with KernelSU-Next & SuSFS
+# Cherrish Kernel 5.4.305 with KernelSU-Next & SuSFS
 # Author: Failedmush
 #
 
@@ -11,7 +11,7 @@ KERNEL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT_DIR="${KERNEL_DIR}/out"
 AK3_DIR="${KERNEL_DIR}/anykernel"
 ZIP_DATE="$(date +%Y%m%d_%H%M%S)"
-ZIP_NAME="Cherrish-Kernel-Renoir-5.4.302-${ZIP_DATE}.zip"
+ZIP_NAME="Cherrish-Kernel-Renoir-5.4.305-${ZIP_DATE}.zip"
 ZIP_PATH="${KERNEL_DIR}/${ZIP_NAME}"
 
 # Detect Clang Toolchain
@@ -56,7 +56,7 @@ THREAD=$(nproc --all)
 
 echo "=========================================================="
 echo " Cherrish Kernel Standalone Build for Mi 11 Lite 5G"
-echo " Kernel Version: Linux 5.4.302"
+echo " Kernel Version: Linux 5.4.305"
 echo " Compiler:       $("${CLANG_BIN}/clang" --version | head -n1)"
 echo " CPU Threads:    ${THREAD}"
 echo "=========================================================="

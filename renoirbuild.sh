@@ -11,7 +11,8 @@ KERNEL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT_DIR="${KERNEL_DIR}/out"
 AK3_DIR="${KERNEL_DIR}/anykernel"
 ZIP_DATE="$(date +%Y%m%d_%H%M%S)"
-ZIP_NAME="Cherrish-Kernel-Renoir-5.4.302-${ZIP_DATE}.zip"
+SUBLEVEL="$(head -n 5 Makefile | grep 'SUBLEVEL' | awk '{print $3}')"
+ZIP_NAME="Cherrish-Kernel-Renoir-5.4.${SUBLEVEL}-BakaSU-${ZIP_DATE}.zip"
 ZIP_PATH="${KERNEL_DIR}/${ZIP_NAME}"
 
 # Detect Clang Toolchain

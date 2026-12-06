@@ -57,7 +57,7 @@ THREAD=$(nproc --all)
 
 echo "=========================================================="
 echo " Cherrish Kernel Standalone Build for Mi 11 Lite 5G"
-echo " Kernel Version: Linux 5.4.302"
+echo " Kernel Version: Linux 5.4.305"
 echo " Compiler:       $("${CLANG_BIN}/clang" --version | head -n1)"
 echo " CPU Threads:    ${THREAD}"
 echo "=========================================================="
@@ -80,6 +80,7 @@ echo "[*] Generating dtb..."
 find "${OUT_DIR}/arch/arm64/boot/dts/vendor/qcom" -name "*.dtb" -exec cat {} + > "${OUT_DIR}/dtb"
 
 echo "[*] Populating AnyKernel3 package..."
+sed -i "s/kernel.string=Cherrish Kernel 5.4.[0-9]*/kernel.string=Cherrish Kernel 5.4.${SUBLEVEL}/" "${AK3_DIR}/anykernel.sh"
 mkdir -p "${AK3_DIR}/modules/vendor/lib/modules"
 rm -f "${AK3_DIR}/Image" "${AK3_DIR}/dtb" "${AK3_DIR}/dtbo.img"
 rm -f "${AK3_DIR}/modules/vendor/lib/modules/"*.ko

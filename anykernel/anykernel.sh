@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=Cherrish Kernel 5.4.302 for Xiaomi Mi 11 Lite 5G (renoir) by Failedmush
+kernel.string=Cherrish Kernel 5.4.305 for Xiaomi Mi 11 Lite 5G (renoir) by Failedmush
 do.devicecheck=0
 do.modules=1
 do.systemless=1

@@ -2,6 +2,7 @@
 	dsi_m20_36_02_0a_dsc_vid: qcom,mdss_dsi_m20_36_02_0a_dsc_vid {
 		qcom,mdss-dsi-panel-name = "xiaomi 36 02 0a video mode dsc dsi panel";
 		qcom,mdss-dsi-panel-type = "dsi_video_mode";
+		qcom,mdss-dsi-panel-physical-type = "oled";
 		qcom,mdss-dsi-virtual-channel-id = <0>;
 		qcom,mdss-dsi-stream = <0>;
 		qcom,mdss-dsi-bpp = <30>;
@@ -36,7 +37,7 @@
 		qcom,mdss-dsi-panel-blackness-level = <3230>;
 		qcom,mdss-dsi-pan-enable-dynamic-fps;
 		qcom,mdss-dsi-pan-fps-update = "dfps_immediate_porch_mode_vfp";
-		qcom,dsi-supported-dfps-list = <120 90 60>;
+		qcom,dsi-supported-dfps-list = <120 110 100 90 60>;
 
 		qcom,mdss-dsi-dma-schedule-line = <10>;
 
@@ -148,10 +149,22 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
 
-				qcom,mdss-dsi-lp1-command = [ ];
-				qcom,mdss-dsi-lp1-commandd-state = "dsi_hs_mode";
+				qcom,mdss-dsi-lp1-command = [
+					39 01 00 00 00 00 07 51 00 14 07 FF 01 FF
+					39 01 00 00 00 00 02 2F 02
+				];
+				qcom,mdss-dsi-lp1-command-state = "dsi_hs_mode";
 
-				qcom,mdss-dsi-nolp-command = [ ];
+				qcom,mdss-dsi-lp2-command = [
+					39 01 00 00 00 00 07 51 00 14 07 FF 01 FF
+					39 01 00 00 00 00 02 2F 02
+				];
+				qcom,mdss-dsi-lp2-command-state = "dsi_hs_mode";
+
+				qcom,mdss-dsi-nolp-command = [
+					39 01 00 00 00 00 07 51 00 14 07 FF 01 FF
+					39 01 00 00 00 00 02 2F 00
+				];
 				qcom,mdss-dsi-nolp-command-state = "dsi_hs_mode";
 
 				qcom,compression-mode = "dsc";
@@ -217,6 +230,30 @@
 			qcom,mdss-dsi-dfps-commands {
 				fps-120 {
 					qcom,dsi-fps-value = <120>;
+					qcom,mdss-dsi-fps-switch-command = [
+						39 01 00 00 00 00 02 2F 00
+					];
+					qcom,mdss-dsi-fps-switch-command-state = "dsi_hs_mode";
+					qcom,mdss-dsi-post-panel-on-command = [
+						39 01 00 00 00 00 02 2F 00
+					];
+					qcom,mdss-dsi-post-on-command-state = "dsi_hs_mode";
+				};
+
+				fps-110 {
+					qcom,dsi-fps-value = <110>;
+					qcom,mdss-dsi-fps-switch-command = [
+						39 01 00 00 00 00 02 2F 00
+					];
+					qcom,mdss-dsi-fps-switch-command-state = "dsi_hs_mode";
+					qcom,mdss-dsi-post-panel-on-command = [
+						39 01 00 00 00 00 02 2F 00
+					];
+					qcom,mdss-dsi-post-on-command-state = "dsi_hs_mode";
+				};
+
+				fps-100 {
+					qcom,dsi-fps-value = <100>;
 					qcom,mdss-dsi-fps-switch-command = [
 						39 01 00 00 00 00 02 2F 00
 					];

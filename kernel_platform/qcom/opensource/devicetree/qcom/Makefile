@@ -385,6 +385,13 @@ lahaina-dtb-$(CONFIG_ARCH_YUPIK) += \
 	$(call add-overlays, $(YUPIK_BOARDS),$(YUPIK_APQ_BASE_DTB))
 lahaina-overlays-dtb-$(CONFIG_ARCH_YUPIK) += $(NOAPQ_YUPIK_BOARDS) $(YUPIK_BASE_DTB) $(YUPIK_APQ_BASE_DTB) $(YUPIK_BOARDS)
 
+SHIMA_BASE_DTB += shima.dtb
+SHIMA_BOARDS += renoir-overlay.dtbo
+
+lahaina-dtb-$(CONFIG_ARCH_SHIMA) += \
+	$(call add-overlays, $(SHIMA_BOARDS),$(SHIMA_BASE_DTB))
+lahaina-overlays-dtb-$(CONFIG_ARCH_SHIMA) += $(SHIMA_BOARDS) $(SHIMA_BASE_DTB)
+
 LAHAINA_BASE_DTB += lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
 LAHAINA_APQ_BASE_DTB += lahainap.dtb lahainap-v2.dtb lahainap-v2.1.dtb
 

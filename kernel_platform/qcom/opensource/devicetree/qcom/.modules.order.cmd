@@ -1,0 +1,1 @@
+savedcmd_/home/failedmush/evox/kernel/xiaomi/sm8350/kernel_platform/qcom/opensource/devicetree/qcom/modules.order := {  :; } > /home/failedmush/evox/kernel/xiaomi/sm8350/kernel_platform/qcom/opensource/devicetree/qcom/modules.order

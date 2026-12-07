@@ -1,8 +1,3 @@
-// SPDX-License-Identifier: BSD-3-Clause
-/*
- * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
- */
-
 &soc {
 	/* GDSCs in GCC */
 	gcc_pcie_0_gdsc: qcom,gdsc@16b004 {

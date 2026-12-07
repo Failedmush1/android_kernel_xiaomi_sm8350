@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Xiaomi Mi 11 Lite 5G (renoir, SM7350 / shima) board overlay for Linux 6.18.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "renoir-sm7350.dtsi"
+
+/ {
+	model = "Xiaomi renoir (SM7350)";
+	compatible = "xiaomi,renoir", "qcom,shima-idp", "qcom,shima", "qcom,idp";
+	qcom,msm-id = <450 0x10000>;
+	qcom,board-id = <34 0>;
+	xiaomi,board-id = <6 0>;
+};
+
+/* Keep pstore ramoops for oops/console/pmsg debugging */
+&reserved_memory {
+	ramoops@b0000000 {
+		compatible = "ramoops";
+		reg = <0x0 0xb0000000 0x0 0x400000>;
+		record-size = <0x40000>;
+		console-size = <0x100000>;
+		pmsg-size = <0x100000>;
+		mem-type = <2>;
+	};
+};
+
+/* Disable unused TrustedVM / Gunyah / eMMC nodes */
+&{/soc/qcom,trustedvm@d0800000} {
+	status = "disabled";
+};
+
+&{/soc/qcom,guestvm_loader} {
+	status = "disabled";
+};
+
+&{/soc/qcom,svm_neuron_block} {
+	status = "disabled";
+};
+
+&{/soc/qrtr-haven} {
+	status = "disabled";
+};
+
+&sdhc_1 {
+	status = "disabled";
+};
+
+/* Disable debug UART console to prevent frame drops & SPI timeouts */
+&qupv3_se13_2uart {
+	status = "disabled";
+};
+
+/* Xiaomi charger properties for 6.18 qti_battery_charger */
+&battery_charger {
+	qcom,xiaomi-battery-props;
+	qcom,wireless-charging-not-supported;
+	qcom,display-panels = <&dsi_k9_36_02_0a_mp_dsc_cmd &dsi_k9_42_02_0b_mp_dsc_cmd>;
+};
+
+/* Display RSC RPMh controller binding & 6.18 5nm DSI PLL clocks for SDE */
+&disp_rsc_drv0 {
+	sde_rsc_rpmh {
+		compatible = "qcom,sde-rsc-rpmh";
+		cell-index = <0>;
+	};
+};
+
+&mdss_mdp {
+	connectors = <&smmu_sde_unsec &smmu_sde_sec &sde_wb &sde_dsi &sde_rscc>;
+};
+
+&sde_dsi {
+	qcom,dsi-ctrl = <&mdss_dsi0>;
+	qcom,dsi-phy = <&mdss_dsi_phy0>;
+	clocks = <&mdss_dsi_phy0 0>,
+		 <&mdss_dsi_phy0 1>,
+		 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+	clock-names = "pll_byte_clk0", "pll_dsi_clk0", "mdp_core_clk";
+};
+
+&sde_dsi1 {
+	status = "disabled";
+};
+
+&dsi_k9_36_02_0a_mp_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+};
+
+&dsi_k9_42_02_0b_mp_dsc_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+};
+
+/* Audio ADSP PAS remoteproc handles for 6.18 audio-kernel */
+&audio_apr {
+	qcom,rproc-handle = <&adsp_pas>;
+};
+
+&adsp_loader {
+	qcom,rproc-handle = <&adsp_pas>;
+};
+
+/* Non-fatal IOMMU faults on qcedev context banks */
+&qcom_cedev {
+	qcom_cedev_ns_cb {
+		qcom,iommu-faults = "non-fatal";
+	};
+
+	qcom_cedev_s_cb {
+		qcom,iommu-faults = "non-fatal";
+	};
+};
+
+/* PMIC PON log in PMK8350 SDAM 5 + ADSP notify */
+&soc {
+	adsp_notify: qcom,msm-adsp-notify {
+		compatible = "qcom,adsp-notify";
+		qcom,rproc-handle = <&adsp_pas>;
+	};
+
+	pmic-pon-log {
+		compatible = "qcom,pmic-pon-log";
+		nvmem = <&pmk8350_sdam_5>;
+		nvmem-names = "pon_log";
+	};
+};

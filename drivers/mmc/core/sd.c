@@ -1255,8 +1255,9 @@ static int sd_read_ext_regs(struct mmc_card *card)
 	 */
 	err = sd_read_ext_reg(card, 0, 0, 0, 512, gen_info_buf);
 	if (err) {
-		pr_err("%s: error %d reading general info of SD ext reg\n",
+		pr_warn("%s: error %d reading general info of SD ext reg, continuing\n",
 			mmc_hostname(card->host), err);
+		err = 0;
 		goto out;
 	}
 
@@ -1542,8 +1543,11 @@ cont:
 	if (!oldcard) {
 		/* Read/parse the extension registers. */
 		err = sd_read_ext_regs(card);
-		if (err)
-			goto free_card;
+		if (err) {
+			pr_warn("%s: error %d reading SD ext reg, continuing without extension features\n",
+				mmc_hostname(card->host), err);
+			err = 0;
+		}
 	}
 
 	/* Enable internal SD cache if supported. */

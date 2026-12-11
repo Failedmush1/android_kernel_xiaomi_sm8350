@@ -255,6 +255,7 @@ back to `0` in the device tree.
 ## Credits & Attribution
 
 * **[Suvojeet Sengupta](https://github.com/suvojeet-sengupta)**: Original Redwood (POCO X5 Pro / SM7325) Linux 6.12 kernel platform bringup, 5.4-era vendor compatibility layer, WALT scheduler integration, and TrustZone ioctl bridges.
+* **[ianchb](https://github.com/ianchb)**: Original Renoir Linux 5.15 device tree bringup, display clocks, and audio SLIMbus definitions.
 * **[Failedmush](https://github.com/Failedmush1)**: Porting to Xiaomi Mi 11 Lite 5G (`renoir`, SM7350), Samsung K9 90Hz AMOLED display profiles, MicroSD CMD48 hardware bypass and continuous slot power hold, and BakaSU + SuSFS v2.4.0 integration.
 * **Qualcomm & CodeLinaro**: For the kernel platform (`KERNEL.PLATFORM.5.0`).
 * **Google**: For the Android Common Kernel (`android16-6.12`).

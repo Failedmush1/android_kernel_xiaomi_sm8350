@@ -1,3 +1,13 @@
+# Xiaomi Mi 11 Lite 5G (renoir) - Linux 5.15 GKI Kernel
+
+Linux 5.15 GKI kernel source tree for Xiaomi Mi 11 Lite 5G (renoir / SM7350).
+
+## Credits & Attribution
+* **[ianchb](https://github.com/ianchb)**: Initial Linux 5.15 GKI bringup base for Renoir.
+* **[Failedmush](https://github.com/Failedmush1)**: MicroSD hardware bringup, sdhci-msm driver fixes, CMD48 extension register workaround, BakaSU & SuSFS v2.0 stealth integration, and Evolution X support.
+
+---
+
 # How do I submit patches to Android Common Kernels
 
 1. BEST: Make all of your changes to upstream Linux. If appropriate, backport to the stable releases.

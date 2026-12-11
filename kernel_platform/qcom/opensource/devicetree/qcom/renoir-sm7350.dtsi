@@ -171,3 +171,22 @@ And public attribution of xiaomi platforms(like K9 and so and)
 		};
 	};
 };
+
+&sdhc_2 {
+	status = "ok";
+
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&sdc2_on>;
+	pinctrl-1 = <&sdc2_off>;
+
+	vdd-supply = <&L9C>;
+	qcom,vdd-voltage-level = <2960000 2960000>;
+	qcom,vdd-current-level = <0 800000>;
+
+	vdd-io-supply = <&L6C>;
+	qcom,vdd-io-voltage-level = <1800000 2960000>;
+	qcom,vdd-io-current-level = <0 30000>;
+
+	cd-gpios = <&tlmm 92 GPIO_ACTIVE_HIGH>;
+	broken-cd;
+};

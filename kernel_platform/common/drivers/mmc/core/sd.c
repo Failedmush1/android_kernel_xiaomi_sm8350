@@ -1564,8 +1564,11 @@ cont:
 	if (!oldcard) {
 		/* Read/parse the extension registers. */
 		err = sd_read_ext_regs(card);
-		if (err)
-			goto free_card;
+		if (err) {
+			pr_warn("%s: unable to read extension registers, continuing anyway (err: %d)\n",
+				mmc_hostname(card->host), err);
+			err = 0;
+		}
 	}
 
 	/* Enable internal SD cache if supported. */

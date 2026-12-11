@@ -1,16 +1,19 @@
-# redwood-6.12-kernel
+# renoir-6.12-kernel
 
-Linux **6.12** for the **Redmi Note 12 Pro 5G / POCO X5 Pro 5G** (codename
-`redwood`, Snapdragon 778G, SM7325).
+Linux **6.12** for the **Xiaomi Mi 11 Lite 5G** (codename
+`renoir`, Snapdragon 780G, SM7350).
 
-This is Qualcomm's own 6.12 kernel platform (the one newer Snapdragon phones
-ship with) moved onto redwood, which came with a 5.4 kernel. It runs the
-normal 5.4-era vendor and firmware of the phone, so most of the work here is
-making the new kernel speak the way the old vendor blobs expect.
+This is Qualcomm's modern 6.12 kernel platform (`KERNEL.PLATFORM.5.0` on
+Google's `android16-6.12`, Linux 6.12.97 LTS) adapted for the Xiaomi Mi 11 Lite 5G.
+It bridges modern 6.12 GKI kernel features with Renoir's native hardware (Samsung K9
+90Hz AMOLED display, Cirrus Logic dual smart amplifiers, and hardware MicroSD storage).
 
-The current release is **Suvkernel 3.1** (`6.12.97-Suvkernel-3.1`):
-Qualcomm's `KERNEL.PLATFORM.5.0` with Google's `android16-6.12` (Linux
-6.12.97) merged in.
+## Highlights & Features
+* **Kernel Baseline:** Linux 6.12.97 LTS (AOSP Generic Kernel Image)
+* **Root & Stealth:** Built-in **BakaSU v4.2.0** + **SuSFS v2.4.0** inline hook stealth engine
+* **MicroSD Storage:** Built-in hardware CMD48 bypass in `sd.c` with continuous slot power hold
+* **Display:** Native Samsung K9 AMOLED 90Hz and 60Hz DSI command-mode profiles
+* **Xiaomi Compatibility:** 5.4-era TrustZone and QSEECom ioctl bridges for full data decryption
 
 ## Branches and tags
 
@@ -249,19 +252,16 @@ ROMs that build with Dolby set `debug.c2.use_dmabufheaps=1`; on this kernel
 that leaves the 32-bit video codecs without their ION buffers, so set it
 back to `0` in the device tree.
 
-## Credits
+## Credits & Attribution
 
-- Qualcomm and CodeLinaro for the kernel platform, and Google for the
-  Android common kernel.
-- genie1997 for the redwood 6.12 tree whose fixes many commits here come
-  from, kept under their name.
-- The upstream authors whose fixes were taken from Linux stable and
-  Qualcomm's releases, also kept under their names.
-- The LineageOS sm8350 kernel for the Xiaomi charger driver and for driver
-  and device tree references.
+* **[Suvojeet Sengupta](https://github.com/suvojeet-sengupta)**: Original Redwood (POCO X5 Pro / SM7325) Linux 6.12 kernel platform bringup, 5.4-era vendor compatibility layer, WALT scheduler integration, and TrustZone ioctl bridges.
+* **[Failedmush](https://github.com/Failedmush1)**: Porting to Xiaomi Mi 11 Lite 5G (`renoir`, SM7350), Samsung K9 90Hz AMOLED display profiles, MicroSD CMD48 hardware bypass and continuous slot power hold, and BakaSU + SuSFS v2.4.0 integration.
+* **Qualcomm & CodeLinaro**: For the kernel platform (`KERNEL.PLATFORM.5.0`).
+* **Google**: For the Android Common Kernel (`android16-6.12`).
+* **genie1997**: For Redwood 6.12 hardware fixes.
+* **The LineageOS Project**: For charger drivers and sm8350 platform references.
 
-Ported and maintained by Suvojeet Sengupta.
-
+Ported and maintained by Failedmush.
 ## License
 
 The kernel is GPL-2.0, see `kernel_platform/common/COPYING`. Other parts

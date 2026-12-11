@@ -1,13 +1,6 @@
 # auto-detect subdirs
-ifeq ($(QTI_TECHPACK_KERNEL_6_1), true)
-LEGACY_PATH=$(PWD)/../../../../vendor/qcom/opensource/audio-kernel
-else
-ifeq ($(QTI_TECHPACK), true)
-LEGACY_PATH=$(PWD)/../vendor/qcom/opensource/audio-kernel
-else
-LEGACY_PATH=$(PWD)/../vendor/qcom/opensource/audio-kernel/legacy
-endif
-endif
+AUDIO_ROOT ?= $(src)
+LEGACY_PATH := $(src)
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 ifeq ($(CONFIG_QTI_QUIN_GVM), y)
 ifeq ($(QTI_TECHPACK_KERNEL_6_1), true)

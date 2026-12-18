@@ -2548,6 +2548,14 @@ static struct mmc_blk_data *mmc_blk_alloc_req(struct mmc_card *card,
 	if (area_type == MMC_BLK_DATA_AREA_MAIN)
 		dev_set_drvdata(&card->dev, md);
 	device_add_disk(md->parent, md->disk, mmc_disk_attr_groups);
+
+	/* Re-read partition table for high-capacity SD cards after controller settling */
+	if (mmc_card_sd(card) && area_type == MMC_BLK_DATA_AREA_MAIN) {
+		msleep(2500);
+		mutex_lock(&md->disk->open_mutex);
+		bdev_disk_changed(md->disk, false);
+		mutex_unlock(&md->disk->open_mutex);
+	}
 	return md;
 
  err_kfree:

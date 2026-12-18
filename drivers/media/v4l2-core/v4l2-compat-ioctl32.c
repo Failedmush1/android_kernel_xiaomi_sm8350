@@ -359,6 +359,7 @@ static int get_v4l2_plane32(struct v4l2_plane *p64,
 		.m		= m,
 		.data_offset	= plane32.data_offset,
 	};
+	memcpy(p64->reserved, plane32.reserved, sizeof(p64->reserved));
 
 	return 0;
 }
@@ -375,7 +376,7 @@ static int put_v4l2_plane32(struct v4l2_plane *p64,
 		.length		= p64->length,
 		.data_offset	= p64->data_offset,
 	};
-
+	memcpy(plane32.reserved, p64->reserved, sizeof(plane32.reserved));
 	switch (memory) {
 	case V4L2_MEMORY_MMAP:
 	case V4L2_MEMORY_OVERLAY:
@@ -520,9 +521,11 @@ static int put_v4l2_buffer32(struct v4l2_buffer *vb,
 		break;
 	}
 
-	if (V4L2_TYPE_IS_MULTIPLANAR(vb->type))
-		vb32.m.planes = (uintptr_t)vb->m.planes;
-
+	if (V4L2_TYPE_IS_MULTIPLANAR(vb->type)) {
+		compat_uptr_t uplane;
+		if (!get_user(uplane, &arg->m.planes))
+			vb32.m.planes = uplane;
+	}
 	if (copy_to_user(arg, &vb32, sizeof(vb32)))
 		return -EFAULT;
 
@@ -564,9 +567,11 @@ static int put_v4l2_buffer32_time32(struct v4l2_buffer *vb,
 		break;
 	}
 
-	if (V4L2_TYPE_IS_MULTIPLANAR(vb->type))
-		vb32.m.planes = (uintptr_t)vb->m.planes;
-
+	if (V4L2_TYPE_IS_MULTIPLANAR(vb->type)) {
+		compat_uptr_t uplane;
+		if (!get_user(uplane, &arg->m.planes))
+			vb32.m.planes = uplane;
+	}
 	if (copy_to_user(arg, &vb32, sizeof(vb32)))
 		return -EFAULT;
 

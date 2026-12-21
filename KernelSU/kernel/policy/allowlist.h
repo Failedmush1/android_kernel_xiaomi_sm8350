@@ -4,9 +4,10 @@
 #include <linux/types.h>
 #include <linux/uidgid.h>
 #include "policy/app_profile.h"
+#include "uapi/supercall.h"
 
-struct ksu_get_uid_policy_snapshot_cmd;
-struct ksu_uid_policy;
+
+
 
 #define PER_USER_RANGE 100000
 #define WEBVIEW_ZYGOTE_UID 1053
